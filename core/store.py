@@ -186,7 +186,7 @@ class HFEmbedder:
     import numpy as _np
 
     _MODEL = "BAAI/bge-base-en-v1.5"
-    _URL   = f"https://api-inference.huggingface.co/models/{_MODEL}"
+    _URL   = f"https://router.huggingface.co/hf-inference/models/{_MODEL}"
     _BATCH = 64   # HF Inference API limit per request
 
     def __init__(self):
@@ -194,17 +194,21 @@ class HFEmbedder:
 
     def _call_api(self, texts, attempt=0):
         import time as _time
-        resp = requests.post(
-            self._URL,
-            headers=self._headers,
-            json={"inputs": texts, "options": {"wait_for_model": True}},
-            timeout=60,
-        )
-        if resp.status_code == 503 and attempt == 0:
-            _time.sleep(20)
-            return self._call_api(texts, attempt=1)
-        resp.raise_for_status()
-        return resp.json()
+        try:
+            resp = requests.post(
+                self._URL,
+                headers=self._headers,
+                json={"inputs": texts, "options": {"wait_for_model": True}},
+                timeout=60,
+            )
+            if resp.status_code == 503 and attempt == 0:
+                _time.sleep(20)
+                return self._call_api(texts, attempt=1)
+            resp.raise_for_status()
+            return resp.json()
+        except Exception as e:
+            print(f"  embedder API error: {e}")
+            raise
 
     def encode(self, sentences, normalize_embeddings=True,
                show_progress_bar=False, **kwargs):

@@ -42,7 +42,7 @@ def _load_pipeline():
     if _pipeline_loaded:
         return
 
-    from core.config import _big, fast, safe_parse_json
+    from core.config import big, fast, safe_parse_json
     from core.store import manifest, collection
     from core.retrieval import rebuild_bm25
     from core.orchestrator import extract_domain_anchor, orchestrate_final
@@ -174,6 +174,13 @@ def run_pipeline(ps_text: str, ps_file, progress=gr.Progress(track_tqdm=True)):
         yield "❌ Provide a problem statement or upload a PDF."
         return
 
+    output = ""
+
+    def emit(text: str):
+        nonlocal output
+        output += text + "\n"
+        return output
+
     # Load pipeline modules on first request (lazy init for fast startup)
     yield "⏳ Loading pipeline modules (first run only — ~60s)…"
     try:
@@ -182,13 +189,6 @@ def run_pipeline(ps_text: str, ps_file, progress=gr.Progress(track_tqdm=True)):
         yield f"❌ Pipeline load failed: {e}"
         return
     yield emit("✅ Pipeline loaded\n")
-
-    output = ""
-
-    def emit(text: str):
-        nonlocal output
-        output += text + "\n"
-        return output
 
     # ── Stage 0: parse PS ───────────────────────────────────────────────────
     progress(0.0, desc="parsing problem statement…")
@@ -260,7 +260,7 @@ def run_pipeline(ps_text: str, ps_file, progress=gr.Progress(track_tqdm=True)):
         yield emit(f"### 🔄 Stage 4 — MCP fallback search ({len(empty_hyps)} hypotheses had no papers)…")
         for h in empty_hyps:
             try:
-                extra = _mcp_fallback_node(h, PS)
+                extra = [] # MCP disabled on 512MB
                 papers.extend(extra)
                 if extra:
                     yield emit(f"  ✅ {len(extra)} papers found for `{h['hypothesis'][:60]}…`")
@@ -368,7 +368,7 @@ with gr.Blocks(title="Research Synthesis Engine") as demo:
 if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
-        server_port=7860,
+        server_port=int(os.environ.get("PORT", 7860)),
         theme=gr.themes.Base(
             primary_hue="orange",
             neutral_hue="slate",
