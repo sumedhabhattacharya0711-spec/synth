@@ -4564,5 +4564,1271 @@
     "n_chunks": 1,
     "type": "abstract_only",
     "status": "ingested"
+  },
+  "7b532f27f9ad1ed5": {
+    "title": "AI-Driven context classification in mobile computing: methodologies and technolo",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "ac571c0b1f00a0ca": {
+    "title": "Tuning-Free Latent Diffusion Models for Ultrahigh-Resolution Image Editing.",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "4d84d06afb2767f9": {
+    "title": "Automatic heterogeneous quantization of deep neural networks for low-latency inf",
+    "n_chunks": 52,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "9f456dbb5beef1a4": {
+    "title": "A Survey of Multimodal-Guided Image Editing with Text-to-Image Diffusion Models",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "1f70a7ee2a12c002": {
+    "title": "Interactive Mobile AI Video Creation: System Design Integrating Style Transfer a",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "0406e0757f595f2d": {
+    "title": "A Low-Energy Fast Cyber Foraging Mechanism for Mobile Devices",
+    "n_chunks": 18,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "cba12910e564dfa8": {
+    "title": "High performance ultra-low-precision convolutions on mobile devices",
+    "n_chunks": 11,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "77cf14b3598a4a21": {
+    "title": "Implementing Deep Learning for Battery-Operated Smart Devices: The Power Consump",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "820d394be73f3d34": {
+    "title": "Real-Time Quantized Image Super-Resolution on Mobile NPUs, Mobile AI 2021 Challe",
+    "n_chunks": 27,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "f6fc41776576ffce": {
+    "title": "Semantic Segmentation Optimized for Low Compute Embedded Devices",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "88becd2c0faf4581": {
+    "title": "TalkPhoto: A Versatile Training-Free Conversational Assistant for Intelligent Im",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "7772cb986330cc1e": {
+    "title": "Foundations of GenIR",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "67653422a97fa3e4": {
+    "title": "Lightweight Semantic Segmentation Network for Semantic Scene Understanding on Lo",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "e3788c06858f22f7": {
+    "title": "LightPure: Realtime Adversarial Image Purification for Mobile Devices Using Diff",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a762bfd653810816": {
+    "title": "MotionEdit: Benchmarking and Learning Motion-Centric Image Editing",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "5ec0944f901b0815": {
+    "title": "34.8 A 22nm 16Mb Floating-Point ReRAM Compute-in-Memory Macro with 31.2TFLOPS/W ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "3ee3f97bbd19d482": {
+    "title": "PLoP: Precise LoRA Placement for Efficient Finetuning of Large Models",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "94a01261ad1cbc43": {
+    "title": "Creating Lightweight Object Detectors with Model Compression for Deployment on E",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "484eb485b3a1f5a0": {
+    "title": "A Quantitative Trading Strategy Study Based on Unsupervised Clustering and Deep ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a897dfde67fc2de3": {
+    "title": "Ensemble properties of high frequency data and intraday trading rules",
+    "n_chunks": 50,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "35e2221c66d23000": {
+    "title": "AI for trading strategies",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "c1f61d3ba82de14c": {
+    "title": "Enhancing Algorithmic Trading Strategies with Machine Learning: A Python-Based A",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "838e494c4251f2d8": {
+    "title": "Clustering Multivariate Time Series using Energy Distance",
+    "n_chunks": 38,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "3ffe682494dd9393": {
+    "title": "A Fuzzy C-Means Clustering-Based Hybrid Multivariate Time Series Prediction Fram",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "461db51aa052eb9a": {
+    "title": "JANET: Joint Adaptive predictioN-region Estimation for Time-series",
+    "n_chunks": 56,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "0d9ed9f932d326c2": {
+    "title": "Dynamic Grid Trading Strategy: From Zero Expectation to Market Outperformance",
+    "n_chunks": 11,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "ea43d1ffc930672c": {
+    "title": "A Family of Robust Generalized Adaptive Filters and Application for Time-Series ",
+    "n_chunks": 36,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "ace95c6ec5b4e71f": {
+    "title": "A robust time series prediction method based on empirical mode decomposition and",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "b8349c536c72aace": {
+    "title": "Dictionary Subselection Using an Overcomplete Joint Sparsity Model",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "9024c5ac4804d238": {
+    "title": "Towards Time Series Reasoning with LLMs",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "ba6601de2234de00": {
+    "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "364dc1dac264c773": {
+    "title": "A two-stage forecasting model using random forest subset-based feature selection",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "58fb939627c206b9": {
+    "title": "A multivariate time series prediction model based on the KAN network",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "afde674a7c91e61c": {
+    "title": "Risk Prediction in Financial Markets Using Hybrid AI and Time Series Forecasting",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "06cb8dbe5685fa17": {
+    "title": "Pattern-Based Feature Extraction for Improved Deep Learning in Financial Time Se",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a75f5fd409193da4": {
+    "title": "Consentaneous agent-based and stochastic model of the financial markets",
+    "n_chunks": 30,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "e425c8b1402e4e21": {
+    "title": "Financial Time Series Prediction Based on GGM-GAN",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "7b169f88b07a2581": {
+    "title": "Large Language Models for Financial Aid in Financial Time-series Forecasting",
+    "n_chunks": 16,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "828d017479f1f7b4": {
+    "title": "A robust design strategy for stock trading via feedback control",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "8a65149a26462440": {
+    "title": "An Attention-Enhanced Hybrid Framework Using SHAP-Based Feature Selection for St",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "b9975628665b45f8": {
+    "title": "DA-GNN: A Data Augmentation-based Graph Neural Network for Graph-level Anomaly D",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "9d11ad966c5f6527": {
+    "title": "A GAN Data Augmentation approach for trading applications in European Carbon Emi",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "9f2fb20951007053": {
+    "title": "Robust Metaheuristic Optimization for Algorithmic Trading: A Comparative Study o",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "231dc5918227b61e": {
+    "title": "Essential Validation Criteria for Rigorous Covariance\u2010Based Structural Equation ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "cfe3adc98e1aa581": {
+    "title": "Optimal Investment to Minimize the Probability of Drawdown",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "fb76a46bc6db9e19": {
+    "title": "151 Estrategias de Trading (151 Trading Strategies)",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "d0d85f6a3480e029": {
+    "title": "UniVG: A Generalist Diffusion Model for Unified Image Generation and Editing",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a80b1e2dd6c8ef41": {
+    "title": "Diffusion Models on the Edge: Challenges, Optimizations, and Applications",
+    "n_chunks": 17,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "87968e07ccc7624f": {
+    "title": "One Diffusion to Generate Them All",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "26d7f70dbd871b32": {
+    "title": "Multi LoRA Meets Vision: Merging multiple adapters to create a multi task model",
+    "n_chunks": 16,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "6321e5a9f9b279f8": {
+    "title": "Dual Diffusion for Unified Image Generation and Understanding",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "4706cd852817742a": {
+    "title": "A survey on LoRA of large language models",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "6af8818c2567ae28": {
+    "title": "Lifelong Learning with Task-Specific Adaptation: Addressing the Stability-Plasti",
+    "n_chunks": 31,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "5b29b253aec1a006": {
+    "title": "Quantization with Unified Adaptive Distillation to enable multi-LoRA based one-f",
+    "n_chunks": 19,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "4becd44a08c66d2a": {
+    "title": "Faster Segment Anything: Towards Lightweight SAM for Mobile Applications",
+    "n_chunks": 23,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "28aa338539504f66": {
+    "title": "Optimization of Image Data Storage Using Mobile Cloud Computing and Device-Aware",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "3a55e955b698231f": {
+    "title": "Deploying Image Deblurring across Mobile Devices: A Perspective of Quality and L",
+    "n_chunks": 29,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "6b16aad4b1c27081": {
+    "title": "Development of a Lightweight Deep Learning Engine for Real-Time Inference on Res",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "2bb472cc154d6fe4": {
+    "title": "An 8b-Precision 8-Mb STT-MRAM Near-Memory-Compute Macro Using Weight-Feature and",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "e581d8a564c7f0f3": {
+    "title": "A 28nm 166.9 TOPS/W x Mb/mm2 DRAM-Free QLC Compute-in-ROM Macro Supporting High ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "4166e31edaf8750d": {
+    "title": "Contextual Residual Aggregation for Ultra High-Resolution Image Inpainting",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "c32fceccd9e8412f": {
+    "title": "DATENeRF: Depth-Aware Text-based Editing of NeRFs",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "9471f540cdd02385": {
+    "title": "HamQ: Hamming Weight-Based Energy-Aware Quantization for Analog Compute-in-Memor",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "aca8e47f610f83f6": {
+    "title": "MCU Intelligent Upgrades: An Overview of AI-Enabled Low-Power Technologies",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "26fb9a8ff190ea66": {
+    "title": "Edge Computing Driven Low-Light Image Dynamic Enhancement for Object Detection",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "d0cf72cc7a60de16": {
+    "title": "A Refined Experience Sampling Method to Capture Mobile User Experience",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "144943a09ebb43fe": {
+    "title": "Painting the Future: Leveraging Generative AI's Power in the Financial Ecosystem",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "c0b56ceb148c11d0": {
+    "title": "Navigating the Future of Finance: The Transformative Role of Generative Artifici",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "12902c40d5ff89f2": {
+    "title": "Responsible AI Frameworks for Financial Institutions: Model Governance, Explaina",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "d2c0c04aeaec46f9": {
+    "title": "Real-Time AI Systems for Fraud Detection and Credit Risk Management: A Framework",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "12000cc1d73dc0ab": {
+    "title": "From Supervisory Guidance to Scalable Systems: Translating Federal Reserve CCAR ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "05820abd85eb4413": {
+    "title": "Hybrid Multi-Agent Reinforcement Learning and Blockchain Framework for Real-Time",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "cfeeb57a6d72800c": {
+    "title": "Multi-Agent Systems for Collaborative and Proactive Fraud Prevention in Distribu",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "d9b14d449bc1f6b8": {
+    "title": "The Integration of Artificial Intelligence in Forensic Auditing and its Implicat",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "4cb0e6921012f8d8": {
+    "title": "Adaptive machine learning models: Concepts for real-time financial fraud prevent",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "9e29766798c57670": {
+    "title": "Real-Time Transaction Monitoring: CDC, Event Streaming and Low-Latency Fabrics f",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "b167cee70b1019e5": {
+    "title": "Autonomous Data Stewardship: Multi-Agent AI for Real-Time Master Data Management",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "f1a820a7d3d78f19": {
+    "title": "Real-time suspicious detection framework for financial data streams",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "af62de2e09a1860e": {
+    "title": "The role of forensic auditing in strengthening corporate transparency and fraud ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "505582cbd8891b8b": {
+    "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research D",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "ee8a8459a50232d3": {
+    "title": "MCP-Universe: Benchmarking Large Language Models with Real-World Model Context P",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "eee176feb2fe8af2": {
+    "title": "A survey of agent interoperability protocols: Model Context Protocol (MCP), Agen",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "ad87190acc609d29": {
+    "title": "A Neuro-Symbolic Multi-Agent Framework for Adaptive Threat Detection in Financia",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "0918e49ef65fe008": {
+    "title": "Financial Fraud Detection Based on Machine Learning: A Systematic Literature Rev",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "da8bed73d87cf685": {
+    "title": "A Type-2 Fuzzy Logic Approach to Explainable AI for regulatory compliance, fair ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "c519f842e96aead7": {
+    "title": "AI-Driven Automation of Fraud Detection in Real-Time Financial Software",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "fc5334db6b0bcc4d": {
+    "title": "Predictive Analytics and Machine Learning for Real-Time Supply Chain Risk Mitiga",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "257cc065c9bfe686": {
+    "title": "Intelligent Financial Development Based on Artificial Intelligence",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "cee73f194dd1c880": {
+    "title": "AGNAE: An Augmented-Driven Graph Network with Adaptive Exploration for Real-Time",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "6e0d7fd15b3198b6": {
+    "title": "Real-Time Anomaly Detection in Fintech Transactions",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "ec5869697df3f922": {
+    "title": "Entropy-based text feature engineering approach for forecasting financial liquid",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "5de54e04f0b21271": {
+    "title": "TSRM: A Lightweight Temporal Feature Encoding Architecture for Time Series Forec",
+    "n_chunks": 55,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "1b2058383cdbcdec": {
+    "title": "Stock-Price Forecasting Based on XGBoost and LSTM",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "81b4cb5ca8967a07": {
+    "title": "FLEA: Frequency-based Lossless Encoding Algorithm for Periodic Time Series",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "8f72704b213ac280": {
+    "title": "An Advanced Optimization Approach for Long-Short Pairs Trading Strategy Based on",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "24c86ddb5f17145d": {
+    "title": "An Electricity Price Forecasting Method Based on Multimodal Temporal Decompositi",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "84cc8f641a305e1a": {
+    "title": "Multi-factor stock trading strategy based on DQN with multi-BiGRU and multi-head",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "e97c8c2f94a49215": {
+    "title": "Multi-Agent Reinforcement Learning for High-Frequency Trading Strategy Optimizat",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "db0f4e6cc56ff726": {
+    "title": "A Comparative Analysis of XGBoost and Random Forest for Time Series Based Stock ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "b4ba7713076493ca": {
+    "title": "Incorporating stock prices and news sentiments for stock market prediction: A ca",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "56280ace9a092e6c": {
+    "title": "An enhancement of stock price forecasting based on hybrid BiLSTM-Transformer mod",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "0972836ce8579f99": {
+    "title": "From Price to Returns: The Performance Evolution of Machine Learning Models in S",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "d91471cd454ad185": {
+    "title": "Predicting EU Emissions Allowance Prices Using Macroeconomic Indicators and Hybr",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "6f52c8966bd01168": {
+    "title": "Spatiotemporal Fusion for Stock Prediction via Hypergraph Attention Gated Recurr",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "92d1e60b5c3f85a8": {
+    "title": "A Hybrid XGBoost-Based Framework for Intelligent Stock Portfolio Allocation with",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "1316b83ffc6c858c": {
+    "title": "PERFORMANCE COMPARISON OF FORECASTING MODELS FOR SELECTED BANK INDICES: ARIMA AN",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "e90960e0eaa63a13": {
+    "title": "An AI-based hyperautomation framework for algorithmic trading: forecasting autom",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "181379ad1d5b3feb": {
+    "title": "Designing AI Systems that Augment Human Performed vs. Demonstrated Critical Thin",
+    "n_chunks": 11,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "f2de9bc21a129884": {
+    "title": "On Integrating Design Thinking for a Human-centered Requirements Engineering",
+    "n_chunks": 12,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "804e92dab5dc78df": {
+    "title": "Advances and Trends in Low-Power Logic-Compatible Phase Change Memory (PCM): A C",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "6a529a30cbb45788": {
+    "title": "Wonderful Video Editing System based on DSP Real-time Video Color Space Conversi",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "c317625dfeac6391": {
+    "title": "A Two-Stage Data Selection Framework for Data-Efficient Model Training on Edge D",
+    "n_chunks": 50,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "19978028eb05ed81": {
+    "title": "Quantized Evolution Strategies: High-precision Fine-tuning of Quantized LLMs at ",
+    "n_chunks": 35,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "f52f126e6066d85d": {
+    "title": "Polymorph: Energy-Efficient Multi-Label Classification for Video Streams on Embe",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "061a50c4d6160008": {
+    "title": "Federated Learning of Low-Rank One-Shot Image Detection Models in Edge Devices w",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "1f56ff4626678f6a": {
+    "title": "Designing Parameter and Compute Efficient Diffusion Transformers using Distillat",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "ff21eaffddb96d43": {
+    "title": "PA-SAM: Prompt Adapter SAM for High-Quality Image Segmentation",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "f75c27363c6d13b6": {
+    "title": "A 28-nm 0.8M-weights/mm2 9.1-TOPS/mm2 SRAM-Based All-Analog Compute-In-Memory Us",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "678f719f56ea7d23": {
+    "title": "Warping-Based Facial Expression Retargeting for Emotion Editing on Edge Devices",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "9c74be9ca9547504": {
+    "title": "Conversational Recommendation System with Unsupervised Learning",
+    "n_chunks": 4,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "1e49fabe2ec30e8d": {
+    "title": "Beyond Words: Infusing Conversational Agents with Human-like Typing Behaviors",
+    "n_chunks": 34,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "2ecfe9dffeab7268": {
+    "title": "Smart AI Caller: A Survey and Implementation Report on Real-Time Multilingual Vo",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "45b066c279e69c34": {
+    "title": "Intelligent Interaction Strategies for Context-Aware Cognitive Augmentation",
+    "n_chunks": 13,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "9b6b3293bc62713f": {
+    "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+    "n_chunks": 70,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "4b04c3ea27b6993b": {
+    "title": "Topic-based Evaluation for Conversational Bots",
+    "n_chunks": 22,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "56d3b663765fc19b": {
+    "title": "Optimal Refund Mechanism with Consumer Learning",
+    "n_chunks": 66,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "1251cb4c5d15d18c": {
+    "title": "Deterministic Refund Mechanisms",
+    "n_chunks": 51,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "6a9b6bf676a02fc3": {
+    "title": "Response Attack: Exploiting Contextual Priming to Jailbreak Large Language Model",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "385fe30f8ce6e74b": {
+    "title": "Category Aware Explainable Conversational Recommendation",
+    "n_chunks": 22,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "79d0f5cc8ea71663": {
+    "title": "Quantitative probing: Validating causal models using quantitative domain knowled",
+    "n_chunks": 28,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "aeea2d93a525715f": {
+    "title": "End-to-end Conversation Modeling Track in DSTC6",
+    "n_chunks": 22,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "4c31e1e11e7a61d6": {
+    "title": "Causal Explanations and XAI",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "830fa069c99ccd60": {
+    "title": "From Pose to Activity: Surveying Datasets and Introducing CONVERSE",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a8e5f38a3fdb8332": {
+    "title": "Probabilistic Hierarchical Forecasting with Deep Poisson Mixtures",
+    "n_chunks": 69,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "60c416e84de3b635": {
+    "title": "Approximate Probabilistic Inference for Time-Series Data A Robust Latent Gaussia",
+    "n_chunks": 27,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "23c2abc59e3681fd": {
+    "title": "Forecasting intermittent time series with Gaussian Processes and Tweedie likelih",
+    "n_chunks": 51,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "04069b5c06614496": {
+    "title": "A Stochastic Processes Toolkit for Risk Management",
+    "n_chunks": 76,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "3ceaea32578722b8": {
+    "title": "LSTM\u2013Transformer-Based Robust Hybrid Deep Learning Model for Financial Time Seri",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "d7002c6386f4eb24": {
+    "title": "Small-Sample Data Pricing Based on Data Augmentation and Meta-Learning",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "d850ab805230374b": {
+    "title": "RobustTSF: Towards Theory and Design of Robust Time Series Forecasting with Anom",
+    "n_chunks": 79,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "935ec50339aec911": {
+    "title": "Diversified portfolio optimization under deep learning prediction and heuristics",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "b492e877094f0808": {
+    "title": "Using Data Augmentation Based Reinforcement Learning for Daily Stock Trading",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "0338eac4cca8cd00": {
+    "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "5c7ee7ad770e6ef3": {
+    "title": "Learning to trade autonomously in stocks and shares: integrating uncertainty int",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a9174b0e19846fe2": {
+    "title": "Decision Trees for Intuitive Intraday Trading Strategies",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "f770b021ac6cb25e": {
+    "title": "Visualization, formulation and intuitive explanation of iterative methods for tr",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "c85560b6407ad83e": {
+    "title": "Application of Numerical Methods for the Analysis of Damped Parallel RLC Circuit",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "f532b20b1acd7813": {
+    "title": "A combined robust fuzzy time series method for prediction of time series",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "4206fe4e10031a0c": {
+    "title": "Modeling two loops RLC circuit AC power source using symbolic arithmetic differe",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "6b196539a13dcde9": {
+    "title": "The Lagrangian and Hamiltonian for RLC Circuit: Simple Case",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "3e8e249964a0e35c": {
+    "title": "Robust Modeling of Series and Parallel RLC Loads in the FDTD Method",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "8d37d79886f37215": {
+    "title": "Comparative Convergence Analysis of Runge- Kutta Fourth Order and Runge-Kutta-Fe",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "74a72da056b15c09": {
+    "title": "The quantum dynamics of a mesoscopic driven RLC circuit consisting of a linear i",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "e3a646ab7ec84941": {
+    "title": "PENERAPAN METODE RUNGE-KUTTA ORDE 4 DALAM ANALISIS RANGKAIAN RLC",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "eedccf3d6b555b28": {
+    "title": "TimeSeriesGym: A Scalable Benchmark for (Time Series) Machine Learning Engineeri",
+    "n_chunks": 51,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "5e0e023c8a6ef0bc": {
+    "title": "Filter Modeling and Twin Implementation of Unknown RLC Circuit Based on Digital ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "b43eefb7ab56ae16": {
+    "title": "Improving forecasting accuracy of time series data using a new ARIMA-ANN hybrid ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a4ca2eaf3063c1bd": {
+    "title": "Improving the Accuracy of Global Forecasting Models using Time Series Data Augme",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "bd39d657568b1129": {
+    "title": "Simulation Study on How Input Data Affects Time-Series Classification Model Resu",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "d359e0eb5792f5a9": {
+    "title": "Empowering PHM Applications with Time Series Foundation Models: A Unified Multi-",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "219fdd7437f46632": {
+    "title": "Improved reduced order model for study of coupled phenomena",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "fd9844adff2a82e3": {
+    "title": "A New Approach for Time Series Prediction: Fuzzy Regression Network Functions",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "2af5f333dd2333c5": {
+    "title": "Caputo-Fabrizio approach to numerical fractional derivatives",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "e7375f391ee26068": {
+    "title": "Study of Numerical Solution of Fourth Order Ordinary Differential Equations by f",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "dbc534d8821242dd": {
+    "title": "Linear Differential\u2010Equation Methods for Transient and Steady-State Analysis of ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a5a7b420582ff25f": {
+    "title": "Bootstrap-Driven Adaptive Resampling for Enhanced Solutions of Second-Order Diff",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a5d34a987f885bd7": {
+    "title": "Estimating Inductances of Coils with Ferromagnetic Cores with a Data Acquisition",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "a44c18aa49c5a19c": {
+    "title": "Analisis Sensitivitas Parameter Rangkaian RLC Menggunakan Runge-Kutta Adaptif un",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "cfe4060c66a7d486": {
+    "title": "Parity-time symmetry sensor circuits based on shunt and series RLC circuits",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "d58c3137dabadffb": {
+    "title": "Physics-informed neural networks for modeling physiological time series for cuff",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "98017be61b3285ba": {
+    "title": "Accurate Extraction for Inductance of Position Indicator Coil in Noisy Environme",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "c8427227cf7de5c5": {
+    "title": "Temporal Convolutional Explorer Helps Understand 1D-CNN's Learning Behavior in T",
+    "n_chunks": 35,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "6cebbfd1ddc12b79": {
+    "title": "Correcting model misspecification in physics-informed neural networks (PINNs)",
+    "n_chunks": 44,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "1dfc8c2da2265486": {
+    "title": "Physics-Informed Neural Networks with Unknown Partial Differential Equations: An",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "4b93d9bb21932012": {
+    "title": "PatternFusion: a hybrid model for pattern recognition in time-series data using ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "13abd5a80dff88b8": {
+    "title": "Data Quality and the Trust-Interpretability Paradox: Toward a Mid-Range Framewor",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "c487ee4fe30f4fa4": {
+    "title": "Narrative-driven alternative roads to achieve mid-century CO2 net neutrality in ",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "9c7b788614b684ed": {
+    "title": "Multimodal Deep Learning for Human Fatigue Detection and Classification Using Sp",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "4d748b72e427cdac": {
+    "title": "The Nokia Metamorphosis: From Emotional Architecture to IP Sovereignty",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "bd99475b8738c9b1": {
+    "title": "Gazal-R1: Achieving State-of-the-Art Medical Reasoning with Parameter-Efficient ",
+    "n_chunks": 52,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "2580a28629e76959": {
+    "title": "LLM-Enhanced Spoken Named Entity Recognition Leveraging ASR N-Best Hypotheses",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "c3a899a4e278ba8b": {
+    "title": "Gesturing Towards Efficient Robot Control: Exploring Sensor Placement and Contro",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "655c804439372d9f": {
+    "title": "LIFEsim: Methods for predicting the capability of the future LIFE mission",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "0ee12b743db097e6": {
+    "title": "A Prior Knowledge-Guided Remote Sensing Framework for Maize Yield Estimation and",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "5edbd380ba5a6d2a": {
+    "title": "CausalLLM-GENDEF: A Graph-Causal Hybrid Framework for Real-Time Detection and At",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "e0f65b5e2eb56874": {
+    "title": "Explainable machine learning improves interpretability in the predictive modelin",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "1febc42fc2a6e3a0": {
+    "title": "Advancing Understanding of Mid-Latitude L-band Scintillations with Alternative G",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "b55e21fa9184fd01": {
+    "title": "Diffraction-limited mid-infrared hyperspectral single-pixel imaging microscopy",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "9108dc36fa435c90": {
+    "title": "Self\u2010Detecting Mid\u2010Infrared Dual\u2010Comb Spectroscopy Based on High\u2010Speed Injection",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "844f0184e82ef4f2": {
+    "title": "InSb all-dielectric metasurface for ultrahigh efficient Si-based mid-infrared de",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "f188f871d34233c0": {
+    "title": "Understanding Typology of Preexposure Prophylaxis (PrEP) Persistence Trajectorie",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "9950517b99a9f145": {
+    "title": "PReP: Efficient Context-Based Shape Retrieval for Missing Parts",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "0c8693c355500e5a": {
+    "title": "Perceptions of artificial intelligence in academic teaching and research: a qual",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "dd58dbe490c1b0e5": {
+    "title": "Harnessing AI for sustainable higher education: ethical considerations, operatio",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "134a42b38d4fd2ff": {
+    "title": "Recent Emerging Techniques in Explainable Artificial Intelligence to Enhance the",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "4abcf615f49e79e3": {
+    "title": "Star Advantage: Employee Value Creation and Capture in the Age of Artificial Int",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "fdce17589044939b": {
+    "title": "Sustainable Innovation: Harnessing AI and Living Intelligence to Transform Highe",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "1d788c3a3476db02": {
+    "title": "Reconfiguring global LIS education: AI integration, pedagogical roles and episte",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "0254bb7124aa0644": {
+    "title": "Personalising with AI in higher education: exploring educator characteristics an",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "2b41c051aad79007": {
+    "title": "Technical Review: Architecting an AI-Driven Decision Support System for Enhanced",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "b01eb33faf5965ae": {
+    "title": "Post-hoc Reward Calibration: A Case Study on Length Bias",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "5737a1ae020da45b": {
+    "title": "Perceptions of Organizational Change Readiness for Sustainable Digital Transform",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "126097f1195fbddd": {
+    "title": "Modeling and optimal control of HIV/AIDS prevention through PrEP",
+    "n_chunks": 46,
+    "type": "quick_parse",
+    "status": "ingested"
+  },
+  "2d22ab9775ea7776": {
+    "title": "Analytical and numerical methods for spillover effects in prioritized PrEP for H",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "04832e7eab319525": {
+    "title": "Index-ASR Technical Report",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "11e71b329f218b9e": {
+    "title": "The Sufficiency-Conciseness Trade-off in LLM Self-Explanation from an Informatio",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "10e4bcd7248301d1": {
+    "title": "The Mythos of Model Interpretability",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "8ac641c5fb3f217e": {
+    "title": "Omnilingual ASR: Open-Source Multilingual Speech Recognition for 1600+ Languages",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "dea18968a8d7b3d2": {
+    "title": "Trade-off Between Efficiency and Consistency for Removal-based Explanations",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "00209385f33532b0": {
+    "title": "Qwen3-ASR Technical Report",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
+  },
+  "8c41b348344345ad": {
+    "title": "A Unifying Causal Framework for Analyzing Dataset Shift-stable Learning Algorith",
+    "n_chunks": 1,
+    "type": "abstract_only",
+    "status": "ingested"
   }
 }

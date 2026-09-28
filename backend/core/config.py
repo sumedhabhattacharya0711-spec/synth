@@ -6,6 +6,8 @@ Corresponds to notebook Cell 1.
 
 import re
 import os
+from dotenv import load_dotenv
+load_dotenv()
 import time
 import json
 import hashlib
@@ -21,13 +23,13 @@ from typing import TypedDict, List, Dict, Literal, Optional
 from collections import defaultdict, Counter
 from json_repair import repair_json
 from transformers import AutoTokenizer
+from sentence_transformers import SentenceTransformer, CrossEncoder
 from rank_bm25 import BM25Okapi
 import chromadb
 from langchain_groq import ChatGroq
 from langgraph.graph import StateGraph, END
 
 # --- Secrets ---
-HF_TOKEN = os.environ.get("HF_TOKEN")  # for HF Inference API (embeddings + reranker)
 # Kaggle notebooks pulled these from kaggle_secrets.UserSecretsClient, which
 # only exists inside a Kaggle kernel. In production these are just env vars —
 # set them via your host's secrets UI (Render/HF Spaces env vars, a local
@@ -49,4 +51,4 @@ def safe_parse_json(text):
         return None
     return repair_json(m.group(), return_objects=True)
 
-print("imports + LLMs ready ✓ (embeddings/reranker via HF Inference API)")
+print("imports + LLMs ready ✓ (local models)")

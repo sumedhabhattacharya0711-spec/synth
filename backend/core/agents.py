@@ -60,7 +60,7 @@ def plan_node(state: RAGState) -> RAGState:
 
 def retrieve_node(state: RAGState) -> RAGState:
     all_chunks = {}
-    k_each = 10 + (5 * state["retries"])
+    k_each = 15 + (5 * state["retries"])
     
     source_titles = set()
     if state.get("source_papers"):
@@ -94,7 +94,7 @@ def retrieve_node(state: RAGState) -> RAGState:
         title_counts[t] = title_counts.get(t, 0) + 1
         if title_counts[t] <= 3:
             diverse.append(c)
-        if len(diverse) >= 8:
+        if len(diverse) >= 12:
             break
     
     state["chunks"] = diverse
@@ -187,16 +187,28 @@ for a technical competition team.
 
 Their problem statement: {ps_context}
 
-Using ONLY the passages below, summarize what the research literature says
-about this topic and how it relates to the team's problem.
+Using ONLY the passages below, write a section with two parts:
+
+FINDINGS (brief — 2-3 sentences max):
+What the literature establishes about this topic. Compress aggressively;
+no restating the same point twice.
+
+RECOMMENDATIONS (the bulk of the section — 6-8 concrete items):
+Specific, actionable recommendations for the team. Each one:
+- Names the exact technique/model/method to use, from the passages
+- States WHY, citing the supporting passage like [2] or [1][3]
+- Where possible, includes concrete parameters, tradeoffs, or numbers
+  from the passages (e.g. "4-bit quantization reduces memory 4x [3]")
+- Must be DISTINCT from the other recommendations — if two passages
+  support the same action, merge them into one recommendation with
+  both citations, do not write it twice
 
 Rules:
-- After every claim, cite the supporting passage like [2] or [1][3].
-- Connect findings to the team's specific problem where possible.
-- Focus on methods, findings, and techniques the team could USE or BUILD UPON.
-- If the passages only partially cover the topic, write about what IS covered
-  and note what is missing at the end.
-- If the passages are completely unrelated, say so explicitly.
+- Every claim cites its passage [n].
+- Recommendations must be things the team can DO, not observations.
+- If passages only partially cover the topic, recommend based on what
+  IS covered and note the gap in one sentence at the end.
+- If passages are completely unrelated, say so explicitly.
 - Do not use outside knowledge.
 
 Passages:

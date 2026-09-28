@@ -12,7 +12,7 @@ needs to be installed — in the production image.
 """
 
 import os
-from .config import re, json, hashlib, datetime, Path, chromadb, AutoTokenizer, requests, HF_TOKEN
+from .config import re, json, hashlib, datetime, Path, chromadb, SentenceTransformer, AutoTokenizer
 
 # ---------- Store ----------
 STORE = Path(os.environ.get("DATA_DIR", "/app/store"))
@@ -171,85 +171,8 @@ def chunk_markdown(md, doc):
 
 # ---------- Embedder + ChromaDB ----------
 
+emb_model = SentenceTransformer("BAAI/bge-base-en-v1.5")
 Q_PREFIX = "Represent this sentence for searching relevant passages: "
-
-# HF Inference API wrapper — same interface as SentenceTransformer so every
-# emb_model.encode() call site in store.py, retrieval.py, librarian.py,
-# synthesis.py stays completely unchanged.
-class HFEmbedder:
-    """
-    Wraps the HF Inference API Feature Extraction endpoint for
-    BAAI/bge-base-en-v1.5. Produces L2-normalized float32 vectors
-    identical to SentenceTransformer(..., normalize_embeddings=True).
-    Batches automatically; retries once on 503 (model loading cold start).
-    """
-    import numpy as _np
-
-    _MODEL = "BAAI/bge-base-en-v1.5"
-    _URL   = f"https://router.huggingface.co/hf-inference/models/{_MODEL}"
-    _BATCH = 64   # HF Inference API limit per request
-
-    def __init__(self):
-        self._headers = {"Authorization": f"Bearer {HF_TOKEN}"} if HF_TOKEN else {}
-
-    def _call_api(self, texts, attempt=0):
-        import time as _time
-        max_attempts = 3
-        try:
-            resp = requests.post(
-                self._URL,
-                headers=self._headers,
-                json={"inputs": texts, "options": {"wait_for_model": True}},
-                timeout=60,
-            )
-            # 503 = model loading, 5xx = transient HF server issues — retry both
-            if resp.status_code in (500, 502, 503, 504) and attempt < max_attempts:
-                wait = 10 * (attempt + 1)
-                print(f"  embedder HTTP {resp.status_code}, retry {attempt+1}/{max_attempts} in {wait}s")
-                _time.sleep(wait)
-                return self._call_api(texts, attempt=attempt + 1)
-            resp.raise_for_status()
-            return resp.json()
-        except requests.exceptions.RequestException as e:
-            if attempt < max_attempts:
-                wait = 10 * (attempt + 1)
-                print(f"  embedder error ({e}), retry {attempt+1}/{max_attempts} in {wait}s")
-                _time.sleep(wait)
-                return self._call_api(texts, attempt=attempt + 1)
-            print(f"  embedder failed after {max_attempts} retries: {e}")
-            raise
-
-    def encode(self, sentences, normalize_embeddings=True,
-               show_progress_bar=False, **kwargs):
-        """
-        sentences: str or list[str]
-        Returns: np.ndarray shape (n, 768) or (768,) matching
-                 SentenceTransformer.encode() output shape exactly.
-        """
-        import numpy as _np
-        single = isinstance(sentences, str)
-        if single:
-            sentences = [sentences]
-
-        all_vecs = []
-        for i in range(0, len(sentences), self._BATCH):
-            batch = sentences[i:i + self._BATCH]
-            vecs  = self._call_api(batch)
-            # HF Feature Extraction returns list[list[float]]
-            # (one vector per input text)
-            all_vecs.extend(vecs)
-
-        arr = _np.array(all_vecs, dtype=_np.float32)
-
-        if normalize_embeddings:
-            norms = _np.linalg.norm(arr, axis=1, keepdims=True)
-            norms = _np.where(norms == 0, 1, norms)
-            arr = arr / norms
-
-        return arr[0] if single else arr
-
-
-emb_model = HFEmbedder()
 
 client = chromadb.PersistentClient(path=str(STORE / "chroma"))
 collection = client.get_or_create_collection("research_chunks",
