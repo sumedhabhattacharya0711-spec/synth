@@ -5,6 +5,7 @@ cross-encoder reranker.
 
 import re
 
+import torch
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
 
@@ -55,7 +56,13 @@ def hybrid_retrieve(q, top_k=5, k_each=20):
 
 # ---------- Reranker ----------
 
-reranker = CrossEncoder("BAAI/bge-reranker-base")
+# Raw relevance scores (logits), not sigmoid probabilities: grade_node's
+# thresholds (top > 2.0 sufficient, top < -1.0 irrelevant) and the +0.5
+# source-paper boost in retrieve_node are on the logit scale. Since
+# sentence-transformers 4, CrossEncoder applies a sigmoid by default, which
+# squashes every score into 0-1 and leaves those thresholds unreachable.
+# Ranking order is unchanged either way (sigmoid is monotonic).
+reranker = CrossEncoder("BAAI/bge-reranker-base", activation_fn=torch.nn.Identity())
 print("reranker loaded ✓ (local)")
 
 print("retrieval stack ready ✓")
