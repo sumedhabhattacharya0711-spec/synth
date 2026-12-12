@@ -3,9 +3,6 @@ mcp_fallback.py — spawns mcp_server/research_server.py over stdio,
 loads its tools into a LangGraph ReAct agent, and runs it as a fallback
 paper search when librarian_v2's primary search comes up thin/empty for a
 given hypothesis.
-
-LOCAL MODE: subprocess spawning is fine on a real machine — the 512MB
-constraint that forced the in-process rewrite on Render doesn't apply.
 """
 
 import sys

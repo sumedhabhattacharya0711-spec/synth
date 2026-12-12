@@ -16,7 +16,6 @@ import fitz               # PyMuPDF
 import pytesseract
 from PIL import Image
 
-# Adjust these to match your actual package layout.
 from .config import fast, safe_parse_json    # ChatGroq client + JSON repair helper
 from .orchestrator import clean_term          # shared term-cleaning util
 
@@ -177,6 +176,142 @@ def extract_tasks(text):
 
 
 # ============================================================
+# LLM STRUCTURING — shared by PDF and pasted-text problem statements
+# ============================================================
+#
+# One cheap 8B call turns raw PS text into problem statement, tasks,
+# deliverables and evaluation weights. The PDF and pasted-text paths keep
+# their original prompt wording and behaviour, selected by `source`:
+#   "pdf"  — prompt says "competition PDF"; prints a summary; a task weight
+#            counts even when the task has no name
+#   "text" — prompt says "competition document"; silent; a task weight
+#            counts only when the task has a name
+
+_PS_PROMPTS = {
+    "pdf": """You are extracting a structured problem statement from a competition PDF.
+
+RAW PDF TEXT:
+{raw_text}
+
+Extract ONLY the following sections. IGNORE company descriptions, team rules,
+eligibility, registration, prizes, timelines, FAQs, and legal text.
+
+Return ONLY JSON:
+{{
+  "problem_statement": "the core technical problem description (2-3 paragraphs)",
+  "tasks": [
+    {{"number": 1, "name": "task name", "description": "what to build/do", "weight": 25}},
+    {{"number": 2, "name": "task name", "description": "what to build/do", "weight": 15}}
+  ],
+  "deliverables": ["deliverable 1", "deliverable 2"],
+  "evaluation_criteria": [
+    {{"criterion": "name", "weight": 25, "description": "what is judged"}}
+  ],
+  "technical_requirements": "specific models, tools, constraints mentioned",
+  "dataset_description": "any dataset details if mentioned"
+}}""",
+    "text": """You are extracting a structured problem statement from a competition document.
+
+RAW TEXT:
+{raw_text}
+
+Extract ONLY the following sections. IGNORE company descriptions, team rules,
+eligibility, registration, prizes, timelines, FAQs, and legal text.
+
+Return ONLY JSON:
+{{
+  "problem_statement": "the core technical problem description (2-3 paragraphs)",
+  "tasks": [
+    {{"number": 1, "name": "task name", "description": "what to build/do", "weight": 25}}
+  ],
+  "deliverables": ["deliverable 1", "deliverable 2"],
+  "evaluation_criteria": [
+    {{"criterion": "name", "weight": 25, "description": "what is judged"}}
+  ],
+  "technical_requirements": "specific models, tools, constraints mentioned",
+  "dataset_description": "any dataset details if mentioned"
+}}""",
+}
+
+
+def structure_ps_text(raw_text, source="text"):
+    """Structure raw problem-statement text with one LLM call.
+
+    source: "pdf" for text extracted by parse_ps_pdf, "text" for a pasted PS.
+    Returns {"clean_text", "weights", "deliverables", "tasks"}; falls back to
+    the raw text when the LLM output cannot be parsed. LLM errors propagate
+    to the caller.
+    """
+    verbose = source == "pdf"
+    fallback = {"clean_text": raw_text, "weights": {},
+                "deliverables": [], "tasks": []}
+
+    out = fast.invoke(_PS_PROMPTS[source].format(raw_text=raw_text[:6000]))
+    parsed = safe_parse_json(out.content)
+
+    if not parsed:
+        if verbose:
+            print("  LLM parse failed — falling back to raw text")
+        return fallback
+
+    # build clean PS text from structured output
+    clean_parts = []
+
+    if parsed.get("problem_statement"):
+        clean_parts.append(parsed["problem_statement"])
+
+    if parsed.get("technical_requirements"):
+        clean_parts.append(parsed["technical_requirements"])
+
+    for t in parsed.get("tasks") or []:
+        clean_parts.append(
+            f"Task {t.get('number', '?')}: {t.get('name', '')}. "
+            f"{t.get('description', '')}")
+
+    if parsed.get("dataset_description"):
+        clean_parts.append(parsed["dataset_description"])
+
+    clean_text = "\n\n".join(clean_parts)
+
+    # weights: prefer evaluation_criteria, fall back to per-task weights
+    weights = {}
+    for ec in parsed.get("evaluation_criteria") or []:
+        name = ec.get("criterion", "")
+        w = ec.get("weight", 0)
+        if name and w:
+            weights[name] = w
+
+    if not weights:
+        for t in parsed.get("tasks") or []:
+            name = t.get("name", "")
+            w = t.get("weight", 0)
+            if w and (name or source == "pdf"):
+                weights[name] = w
+
+    deliverables = parsed.get("deliverables", [])
+
+    if verbose:
+        if weights:
+            print("\n  WEIGHTS:")
+            for c, w in sorted(weights.items(), key=lambda kv: -kv[1]):
+                print(f"    {w:3d}%  {c}")
+
+        if deliverables:
+            print("\n  DELIVERABLES:")
+            for d in deliverables[:6]:
+                print(f"    • {d[:80]}")
+
+        print(f"\n  Clean PS: {len(clean_text)} chars")
+
+    return {
+        "clean_text": clean_text,
+        "weights": weights,
+        "deliverables": deliverables,
+        "tasks": parsed.get("tasks", []),
+    }
+
+
+# ============================================================
 # MAIN ENTRY POINT
 # ============================================================
 
@@ -199,95 +334,8 @@ def parse_ps_pdf(pdf_path):
           + (f" ({ocr_pages} page(s) OCR'd)" if ocr_pages else ""))
 
     # Step 2: LLM extracts structured PS (1 cheap 8B call)
-    prompt = f"""You are extracting a structured problem statement from a competition PDF.
-
-RAW PDF TEXT:
-{raw_text[:6000]}
-
-Extract ONLY the following sections. IGNORE company descriptions, team rules,
-eligibility, registration, prizes, timelines, FAQs, and legal text.
-
-Return ONLY JSON:
-{{
-  "problem_statement": "the core technical problem description (2-3 paragraphs)",
-  "tasks": [
-    {{"number": 1, "name": "task name", "description": "what to build/do", "weight": 25}},
-    {{"number": 2, "name": "task name", "description": "what to build/do", "weight": 15}}
-  ],
-  "deliverables": ["deliverable 1", "deliverable 2"],
-  "evaluation_criteria": [
-    {{"criterion": "name", "weight": 25, "description": "what is judged"}}
-  ],
-  "technical_requirements": "specific models, tools, constraints mentioned",
-  "dataset_description": "any dataset details if mentioned"
-}}"""
-
     try:
-        out = fast.invoke(prompt)
-        parsed = safe_parse_json(out.content)
-
-        if not parsed:
-            print("  LLM parse failed — falling back to raw text")
-            return {"clean_text": raw_text, "weights": {},
-                    "deliverables": [], "tasks": []}
-
-        # build clean PS text from structured output
-        clean_parts = []
-
-        if parsed.get("problem_statement"):
-            clean_parts.append(parsed["problem_statement"])
-
-        if parsed.get("technical_requirements"):
-            clean_parts.append(parsed["technical_requirements"])
-
-        if parsed.get("tasks"):
-            for t in parsed["tasks"]:
-                clean_parts.append(
-                    f"Task {t.get('number', '?')}: {t.get('name', '')}. "
-                    f"{t.get('description', '')}")
-
-        if parsed.get("dataset_description"):
-            clean_parts.append(parsed["dataset_description"])
-
-        clean_text = "\n\n".join(clean_parts)
-
-        # weights: prefer evaluation_criteria, fall back to per-task weights
-        weights = {}
-        if parsed.get("evaluation_criteria"):
-            for ec in parsed["evaluation_criteria"]:
-                name = ec.get("criterion", "")
-                w = ec.get("weight", 0)
-                if name and w:
-                    weights[name] = w
-
-        if not weights and parsed.get("tasks"):
-            for t in parsed["tasks"]:
-                name = t.get("name", "")
-                w = t.get("weight", 0)
-                if w:
-                    weights[name] = w
-
-        deliverables = parsed.get("deliverables", [])
-
-        if weights:
-            print("\n  WEIGHTS:")
-            for c, w in sorted(weights.items(), key=lambda kv: -kv[1]):
-                print(f"    {w:3d}%  {c}")
-
-        if deliverables:
-            print("\n  DELIVERABLES:")
-            for d in deliverables[:6]:
-                print(f"    • {d[:80]}")
-
-        print(f"\n  Clean PS: {len(clean_text)} chars")
-
-        return {
-            "clean_text": clean_text,
-            "weights": weights,
-            "deliverables": deliverables,
-            "tasks": parsed.get("tasks", []),
-        }
-
+        return structure_ps_text(raw_text, source="pdf")
     except Exception as e:
         print(f"  parse_ps_pdf error: {e} — falling back to raw text")
         return {"clean_text": raw_text, "weights": {},

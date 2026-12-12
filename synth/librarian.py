@@ -1,10 +1,16 @@
 """
 librarian.py — arXiv/Semantic Scholar search, tiered relevance critic,
 cross-encoder paper reranking, citation-graph chasing.
-Corresponds to notebook Cell 5.
 """
 
-from .config import json, time, requests, arxiv, np, safe_parse_json, S2_API_KEY, S2_FIELDS, fast
+import json
+import time
+
+import arxiv
+import numpy as np
+import requests
+
+from .config import safe_parse_json, S2_API_KEY, S2_FIELDS, fast
 from .store import STORE, Q_PREFIX, emb_model
 from .retrieval import reranker
 
@@ -161,7 +167,7 @@ def critic_filter_tiered(papers, ps, sim_high=0.65, sim_low=0.25, verbose=True):
                     dropped.append(p)
                     if verbose:
                         print(f"  ✗ [LLM {sim:.2f}] {title[:50]} | {reason[:40]}")
-            except Exception as e:
+            except Exception:
                 p["critic"] = {"keep": True, "sim": round(sim, 3),
                               "method": "error_fallback"}
                 kept.append(p)
@@ -171,7 +177,7 @@ def critic_filter_tiered(papers, ps, sim_high=0.65, sim_low=0.25, verbose=True):
     print(f"  LLM calls used: {llm_judged}/{len(papers)} papers")
     return kept
 
-# ---------- FIX 2: Cross-encoder paper reranking ----------
+# ---------- Cross-encoder paper reranking ----------
 
 def rerank_papers(papers, ps, top_n=20):
     """Precision filter: cross-encoder reranks papers against PS."""
@@ -214,7 +220,7 @@ def librarian_v2(hypotheses, ps, depth=1, seeds_per_query=3,
         all_papers.append(paper)
         return True
 
-    # FIX 1: domain-grounded queries
+    # domain-grounded queries
     print("=== Phase 1: Keyword Search ===\n")
     phase1 = []
     for h in hypotheses:
@@ -238,8 +244,8 @@ def librarian_v2(hypotheses, ps, depth=1, seeds_per_query=3,
 
     print(f"\n--- Phase 1: {len(phase1)} papers found ---")
 
-    # FIX 2: critic then rerank
-    print(f"\n=== Phase 2: Critic Filtering Phase 1 ===\n")
+    # critic then rerank
+    print("\n=== Phase 2: Critic Filtering Phase 1 ===\n")
     survivors = critic_filter_tiered(phase1, ps)
     survivors = rerank_papers(survivors, ps, top_n=20)
 
@@ -288,7 +294,7 @@ def librarian_v2(hypotheses, ps, depth=1, seeds_per_query=3,
     print(f"\n--- Phase 3: {len(phase3)} papers from citation chase ---")
 
     if phase3:
-        print(f"\n=== Phase 4: Critic Filtering Citation Chase ===\n")
+        print("\n=== Phase 4: Critic Filtering Citation Chase ===\n")
         phase3_survivors = critic_filter_tiered(phase3, ps)
         phase3_survivors = rerank_papers(phase3_survivors, ps, top_n=10)
     else:

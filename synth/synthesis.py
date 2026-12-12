@@ -1,25 +1,25 @@
 """
-synthesis.py — claim verification, abstract-only ingestion, quick full-PDF
-ingestion for newly discovered papers, report synthesis + cleanup.
-Corresponds to notebook Cell 7.
+synthesis.py — claim verification, quick full-PDF ingestion for newly
+discovered papers (abstract-only fallback), report synthesis + cleanup.
 
 NOTE: ingest_papers_quick DOES fetch and parse PDFs live (via urllib +
 PyMuPDF/fitz — not marker) for papers the librarian finds mid-query. This
 needs outbound network access to wherever pdf_url points (typically
 arxiv.org) and a writable STORE/pdfs directory at runtime.
 
-NOTE: ingest_abstracts is defined here (and once, redundantly, in store.py)
-but nothing in this pipeline currently calls it — ingest_papers_quick is
-the function actually used, with abstract-only as its own internal
-fallback. Left in place since removing it would be a mechanism change;
-worth deciding deliberately whether you want it wired in anywhere.
 """
 
-from .config import re, time, hashlib, urllib, big, safe_parse_json
+import hashlib
+import re
+import time
+import urllib.request
+
+import fitz  # PyMuPDF — lightweight, not marker-pdf
+
+from .config import big, safe_parse_json
 from .store import collection, emb_model, manifest, save_manifest, chunk_markdown, STORE
 from .librarian import s2_get
 from .agents import agent_synth
-import fitz  # PyMuPDF — lightweight, not marker-pdf
 
 # ---------- Claim-level Verifier (synthesis-aware) ----------
 #
@@ -156,37 +156,23 @@ def verify_answer(result, batch_size=6):
            f" — {len(result['unverified_claims'])} flagged for human review"))
     return result
 
-# ---------- Abstract-only ingestion ----------
+# ---------- Abstract-only chunk ----------
 
-def ingest_abstracts(papers):
-    added = 0
-    for p in papers:
-        title = p.get("title", "")
-        abstract = p.get("abstract", "")
-        if not abstract or len(abstract) < 50:
-            continue
-        doc_id = hashlib.sha256(title.lower().encode()).hexdigest()[:16]
-        if doc_id in manifest:
-            continue
-        chunk_id = f"{doc_id}::chunk_0000"
-        embed_text = f"{title}\n\n{abstract}"
-        vec = emb_model.encode(embed_text, normalize_embeddings=True)
-        collection.add(
-            ids=[chunk_id],
-            embeddings=[vec.tolist()],
-            documents=[abstract],
-            metadatas=[{"doc_id": doc_id, "title": title[:80],
-                        "section": "abstract", "section_type": "abstract",
-                        "chunk_index": 0}])
-        manifest[doc_id] = {"title": title[:80], "n_chunks": 1,
-                            "type": "abstract_only", "status": "ingested"}
-        added += 1
-    save_manifest(manifest)
-    return added
+def _add_abstract_chunk(doc_id, title, abstract):
+    """Index a paper's abstract as a single chunk and record it in the manifest."""
+    embed_text = f"{title}\n\n{abstract}"
+    vec = emb_model.encode(embed_text, normalize_embeddings=True)
+    collection.add(
+        ids=[f"{doc_id}::chunk_0000"],
+        embeddings=[vec.tolist()],
+        documents=[abstract],
+        metadatas=[{"doc_id": doc_id, "title": title[:80],
+                    "section": "abstract", "section_type": "abstract",
+                    "chunk_index": 0}])
+    manifest[doc_id] = {"title": title[:80], "n_chunks": 1,
+                        "type": "abstract_only", "status": "ingested"}
 
 # ---------- Quick PDF ingestion ----------
-
-# In ingest_papers_quick, replace the PDF URL section:
 
 def ingest_papers_quick(papers, max_papers=13):
     added_full, added_abstract = 0, 0
@@ -214,7 +200,7 @@ def ingest_papers_quick(papers, max_papers=13):
                     if ext.get("ArXiv"):
                         arxiv_id = ext["ArXiv"]
                         p["arxiv_id"] = arxiv_id
-            except:
+            except Exception:
                 pass
         
         if not pdf_url and arxiv_id:
@@ -258,24 +244,13 @@ def ingest_papers_quick(papers, max_papers=13):
                         print(f"  ✓ [{len(chunks)} chunks] {title[:55]}")
                         time.sleep(0.5)
                         continue
-            except Exception as e:
+            except Exception:
                 pass
         
         # fallback: abstract-only
         abstract = p.get("abstract", "")
         if abstract and len(abstract) >= 50:
-            chunk_id = f"{doc_id}::chunk_0000"
-            embed_text = f"{title}\n\n{abstract}"
-            vec = emb_model.encode(embed_text, normalize_embeddings=True)
-            collection.add(
-                ids=[chunk_id],
-                embeddings=[vec.tolist()],
-                documents=[abstract],
-                metadatas=[{"doc_id": doc_id, "title": title[:80],
-                            "section": "abstract", "section_type": "abstract",
-                            "chunk_index": 0}])
-            manifest[doc_id] = {"title": title[:80], "n_chunks": 1,
-                                "type": "abstract_only", "status": "ingested"}
+            _add_abstract_chunk(doc_id, title, abstract)
             added_abstract += 1
     
     # remaining beyond max_papers
@@ -285,25 +260,14 @@ def ingest_papers_quick(papers, max_papers=13):
         doc_id = hashlib.sha256(title.lower().encode()).hexdigest()[:16]
         if doc_id in manifest or not abstract or len(abstract) < 50:
             continue
-        chunk_id = f"{doc_id}::chunk_0000"
-        embed_text = f"{title}\n\n{abstract}"
-        vec = emb_model.encode(embed_text, normalize_embeddings=True)
-        collection.add(
-            ids=[chunk_id],
-            embeddings=[vec.tolist()],
-            documents=[abstract],
-            metadatas=[{"doc_id": doc_id, "title": title[:80],
-                        "section": "abstract", "section_type": "abstract",
-                        "chunk_index": 0}])
-        manifest[doc_id] = {"title": title[:80], "n_chunks": 1,
-                            "type": "abstract_only", "status": "ingested"}
+        _add_abstract_chunk(doc_id, title, abstract)
         added_abstract += 1
     
     save_manifest(manifest)
     print(f"\n  Quick parse: {added_full} papers")
     print(f"  Abstract only: {added_abstract} papers")
     return added_full + added_abstract
-# ---------- FIX 5: Post-generation cleanup ----------
+# ---------- Post-generation cleanup ----------
 
 def clean_report(report):
     report = re.sub(r'\[no relevant passage\]', '', report)
@@ -313,7 +277,7 @@ def clean_report(report):
     report = re.sub(r'\n{3,}', '\n\n', report)
     return report.strip()
 
-# ---------- FIX 3: Synthesize with source papers + PS context ----------
+# ---------- Synthesize with source papers + PS context ----------
 
 def synthesize(ps, hypotheses, papers=None):
     print(f"Synthesizing report for {len(hypotheses)} hypotheses...\n")
@@ -390,7 +354,7 @@ def synthesize(ps, hypotheses, papers=None):
             report += f"- {s['hypothesis'][:80]}\n"
         report += "\n"
     
-    # FIX 5: clean artifacts
+    # clean artifacts
     report = clean_report(report)
     
     print(f"\n{'='*60}")

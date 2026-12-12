@@ -1,10 +1,13 @@
 """
 retrieval.py — BM25 index, hybrid dense+sparse retrieval (RRF fusion),
 cross-encoder reranker.
-Corresponds to notebook Cell 3.
 """
 
-from .config import re, BM25Okapi, CrossEncoder
+import re
+
+from rank_bm25 import BM25Okapi
+from sentence_transformers import CrossEncoder
+
 from .store import collection, emb_model, Q_PREFIX
 
 # ---------- BM25 ----------

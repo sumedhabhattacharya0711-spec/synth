@@ -2,10 +2,15 @@
 agents.py — LangGraph state machine: router, planner, hypothesis-aware
 retriever, grader, reformulator, PS-grounded generator. Compiles both the
 synthesis graph (agent_synth) and the interactive Q&A graph (agent_interactive).
-Corresponds to notebook Cell 6.
 """
 
-from .config import re, json, TypedDict, List, Dict, Literal, StateGraph, END, fast, big
+import json
+import re
+from typing import TypedDict, List, Dict, Literal
+
+from langgraph.graph import StateGraph, END
+
+from .config import fast, big
 from .store import collection
 from .retrieval import doc_lookup, hybrid_retrieve, reranker
 from .mcp_fallback import run_mcp_fallback
@@ -56,7 +61,7 @@ def plan_node(state: RAGState) -> RAGState:
     state["trace"].append(f"plan → {queries}")
     return state
 
-# ---------- FIX 3: HYPOTHESIS-AWARE RETRIEVER ----------
+# ---------- HYPOTHESIS-AWARE RETRIEVER ----------
 
 def retrieve_node(state: RAGState) -> RAGState:
     all_chunks = {}
@@ -180,7 +185,7 @@ def reformulate_node(state: RAGState) -> RAGState:
     state["trace"].append(f"reformulate → '{new_q}' (retry {state['retries']})")
     return state
 
-# ---------- FIX 4: PS-GROUNDED GENERATOR ----------
+# ---------- PS-GROUNDED GENERATOR ----------
 
 GEN_PROMPT = """You are writing a section of a research literature review
 for a technical competition team.
@@ -301,11 +306,11 @@ def ask(question):
         "verified": False, "trace": []
     })
     print(f"\nQ: {question}")
-    print(f"\nTRACE:")
+    print("\nTRACE:")
     for t in result["trace"]:
         print(f"  {t}")
     print(f"\nANSWER:\n{result['answer'][:500]}")
-    print(f"\nCITATIONS:")
+    print("\nCITATIONS:")
     for c in result["citations"][:5]:
         print(f"  [{c['index']}] {c['title'][:50]} — {c['section'][:30]}")
     print("\n" + "="*70)

@@ -1,18 +1,25 @@
 """
 store.py — manifest, PDF parser (offline corpus-build only), chunker,
 embedder, ChromaDB collection.
-Corresponds to notebook Cell 2.
 
 NOTE: parse_with_marker / ingest_pdf / ingest_folder are only used to build
-the corpus OFFLINE (run them yourself whenever you add papers — e.g. back in
-the Kaggle notebook, or a separate offline script). Nothing in the live
+the corpus OFFLINE (run them yourself whenever you add papers, e.g. from a
+separate offline script). Nothing in the live
 request path calls them; the marker-pdf import is deferred inside
 parse_with_marker() itself, so it will simply never execute — and never
 needs to be installed — in the production image.
 """
 
+import datetime
+import hashlib
+import json
 import os
-from .config import re, json, hashlib, datetime, Path, chromadb, SentenceTransformer, AutoTokenizer
+import re
+from pathlib import Path
+
+import chromadb
+from sentence_transformers import SentenceTransformer
+from transformers import AutoTokenizer
 
 # ---------- Store ----------
 DEFAULT_STORE = Path(__file__).resolve().parent.parent / "data" / "store"

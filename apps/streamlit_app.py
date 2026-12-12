@@ -4,8 +4,8 @@ streamlit_app.py — local Streamlit frontend for the research synthesis pipelin
 Run from the repository root:  streamlit run apps/streamlit_app.py
 
 Full local architecture: local SentenceTransformer + CrossEncoder,
-spaCy keyphrase extraction, MCP subprocess fallback — the exact Kaggle
-stack, no serverless APIs, no RAM constraints.
+YAKE keyphrase extraction, MCP subprocess fallback — no hosted inference
+APIs, no RAM constraints.
 """
 
 import os
@@ -67,17 +67,15 @@ def _safe_unlink(path, retries=5, delay=0.5):
 
 @st.cache_resource(show_spinner="Loading pipeline (models + corpus — first run only)…")
 def load_pipeline():
-    from synth.config import big, fast, safe_parse_json
-    from synth.store import manifest, collection
+    from synth.config import big
     from synth.retrieval import rebuild_bm25
     from synth.orchestrator import extract_domain_anchor, orchestrate_final
     from synth.librarian import librarian_v2
     from synth.agents import mcp_fallback_node
     from synth.synthesis import ingest_papers_quick, synthesize
-    from synth.ps_parser import parse_ps_pdf
+    from synth.ps_parser import parse_ps_pdf, structure_ps_text
     return {
-        "big": big, "fast": fast, "safe_parse_json": safe_parse_json,
-        "manifest": manifest, "collection": collection,
+        "big": big,
         "rebuild_bm25": rebuild_bm25,
         "extract_domain_anchor": extract_domain_anchor,
         "orchestrate_final": orchestrate_final,
@@ -86,62 +84,7 @@ def load_pipeline():
         "ingest_papers_quick": ingest_papers_quick,
         "synthesize": synthesize,
         "parse_ps_pdf": parse_ps_pdf,
-    }
-
-
-def structure_raw_ps(raw_text: str, P) -> dict:
-    """LLM structuring for pasted-text PS (mirrors parse_ps_pdf's second half)."""
-    prompt = f"""You are extracting a structured problem statement from a competition document.
-
-RAW TEXT:
-{raw_text[:6000]}
-
-Extract ONLY the following sections. IGNORE company descriptions, team rules,
-eligibility, registration, prizes, timelines, FAQs, and legal text.
-
-Return ONLY JSON:
-{{
-  "problem_statement": "the core technical problem description (2-3 paragraphs)",
-  "tasks": [
-    {{"number": 1, "name": "task name", "description": "what to build/do", "weight": 25}}
-  ],
-  "deliverables": ["deliverable 1", "deliverable 2"],
-  "evaluation_criteria": [
-    {{"criterion": "name", "weight": 25, "description": "what is judged"}}
-  ],
-  "technical_requirements": "specific models, tools, constraints mentioned",
-  "dataset_description": "any dataset details if mentioned"
-}}"""
-    out = P["fast"].invoke(prompt)
-    parsed = P["safe_parse_json"](out.content)
-    if not parsed:
-        return {"clean_text": raw_text, "weights": {}, "deliverables": [], "tasks": []}
-
-    clean_parts = []
-    if parsed.get("problem_statement"):
-        clean_parts.append(parsed["problem_statement"])
-    if parsed.get("technical_requirements"):
-        clean_parts.append(parsed["technical_requirements"])
-    for t in parsed.get("tasks", []):
-        clean_parts.append(f"Task {t.get('number','?')}: {t.get('name','')}. "
-                           f"{t.get('description','')}")
-    if parsed.get("dataset_description"):
-        clean_parts.append(parsed["dataset_description"])
-
-    weights = {}
-    for ec in parsed.get("evaluation_criteria", []):
-        if ec.get("criterion") and ec.get("weight"):
-            weights[ec["criterion"]] = ec["weight"]
-    if not weights:
-        for t in parsed.get("tasks", []):
-            if t.get("name") and t.get("weight"):
-                weights[t["name"]] = t["weight"]
-
-    return {
-        "clean_text": "\n\n".join(clean_parts),
-        "weights": weights,
-        "deliverables": parsed.get("deliverables", []),
-        "tasks": parsed.get("tasks", []),
+        "structure_ps_text": structure_ps_text,
     }
 
 
@@ -196,7 +139,7 @@ if run:
                     finally:
                         _safe_unlink(tmp)
                 else:
-                    ps_data = structure_raw_ps(ps_text.strip(), P)
+                    ps_data = P["structure_ps_text"](ps_text.strip(), source="text")
             except Exception as e:
                 s1.update(label=f"❌ PS parsing failed: {e}", state="error")
                 st.error(f"PS parsing failed: {e}")

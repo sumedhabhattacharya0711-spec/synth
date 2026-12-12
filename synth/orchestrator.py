@@ -2,7 +2,6 @@
 orchestrator.py — keyphrase extraction (YAKE + regex), arXiv vocabulary
 bootstrap, structural PS parsing, combinatorial hypothesis generation,
 LLM polish.
-Corresponds to notebook Cell 4.
 
 Fixes over previous version (see audit):
   T1.1  term_grounded fails CLOSED with a flag; select_top detects
@@ -38,9 +37,10 @@ import re
 import time
 from collections import defaultdict, Counter
 
+import arxiv
 import yake
 
-from .config import arxiv, safe_parse_json
+from .config import safe_parse_json
 
 # ---------- Shared arXiv client + cache (T1.2) ----------
 #
@@ -993,7 +993,7 @@ def orchestrate_final(ps, llm, top_n=5, weights=None, deliverables=None):
             print(f"  {k}: {v[:8]}{'...' if len(v) > 8 else ''}")
 
     if weights:
-        print(f"\n  Evaluation weights:")
+        print("\n  Evaluation weights:")
         for c, w in sorted(weights.items(), key=lambda x: -x[1]):
             print(f"    {w}% — {c}")
 
@@ -1037,7 +1037,7 @@ def orchestrate_final(ps, llm, top_n=5, weights=None, deliverables=None):
     elif extraction_richness >= 8:
         path = "polish-raw"
         print(f"\n{'=' * 60}")
-        print(f"STAGE 6: LLM Polish on raw — rich but niche (1 call)")
+        print("STAGE 6: LLM Polish on raw — rich but niche (1 call)")
         print("=" * 60, "\n")
         candidates = select_top(deduped, top_n=max(top_n + 3, 8),
                                 offline=storm)
@@ -1048,7 +1048,7 @@ def orchestrate_final(ps, llm, top_n=5, weights=None, deliverables=None):
     else:
         path = "generate"
         print(f"\n{'=' * 60}")
-        print(f"STAGE 6: LLM Generate — sparse extraction (1 call)")
+        print("STAGE 6: LLM Generate — sparse extraction (1 call)")
         print("=" * 60, "\n")
         hypotheses = _llm_hypothesize(ps, parsed, None, llm, top_n,
                                       "generate", weights=weights,
