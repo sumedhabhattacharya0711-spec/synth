@@ -81,14 +81,32 @@ def s2_get(endpoint, params=None):
     return None
 
 
+# --- arXiv: one shared client, at most 1 request / 3 s (arXiv API terms) ---
+# Same policy as synth/arxiv_client.py. No prints: stdout carries the MCP
+# stdio protocol.
+ARXIV_RETRY_WAITS = (5, 10)
+_arxiv_client = arxiv.Client(page_size=10, delay_seconds=3.0, num_retries=0)
+
+def _arxiv_results(query, max_results):
+    search = arxiv.Search(query=query, max_results=max_results,
+                          sort_by=arxiv.SortCriterion.Relevance)
+    for attempt in range(len(ARXIV_RETRY_WAITS) + 1):
+        try:
+            return list(_arxiv_client.results(search))
+        except Exception as e:
+            retryable = (e.status == 429 or e.status >= 500) if isinstance(e, arxiv.HTTPError) \
+                else isinstance(e, (arxiv.UnexpectedEmptyPageError, requests.RequestException))
+            if attempt == len(ARXIV_RETRY_WAITS) or not retryable:
+                raise
+            time.sleep(ARXIV_RETRY_WAITS[attempt])
+
+
 @mcp.tool()
 def search_arxiv(query: str, max_results: int = 5) -> list:
     """Search arXiv for research papers matching a query.
     Returns titles, abstracts, years, and PDF URLs."""
     try:
-        results = list(arxiv.Client().results(
-            arxiv.Search(query=query, max_results=max_results,
-                         sort_by=arxiv.SortCriterion.Relevance)))
+        results = _arxiv_results(query, max_results)
         return [{
             "title": r.title,
             "abstract": r.summary[:500],

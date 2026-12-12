@@ -6,10 +6,10 @@ cross-encoder paper reranking, citation-graph chasing.
 import json
 import time
 
-import arxiv
 import numpy as np
 import requests
 
+from .arxiv_client import arxiv_results
 from .config import safe_parse_json, S2_API_KEY, S2_FIELDS, fast
 from .store import STORE, Q_PREFIX, emb_model
 from .retrieval import reranker
@@ -95,9 +95,7 @@ def s2_citations(paper_id, limit=20):
 def arxiv_search(query, max_results=3):
     results = []
     try:
-        for r in arxiv.Client().results(
-            arxiv.Search(query=query, max_results=max_results,
-                         sort_by=arxiv.SortCriterion.Relevance)):
+        for r in arxiv_results(query, max_results=max_results):
             results.append({
                 "title": r.title,
                 "abstract": r.summary[:500],
@@ -106,7 +104,6 @@ def arxiv_search(query, max_results=3):
                 "arxiv_id": r.entry_id.split("/")[-1],
                 "source": "arxiv",
             })
-        time.sleep(1.0)
     except Exception as e:
         print(f"    arXiv error: {e}")
     return results

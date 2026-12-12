@@ -37,19 +37,18 @@ import re
 import time
 from collections import defaultdict, Counter
 
-import arxiv
 import yake
 
+from .arxiv_client import arxiv_results
 from .config import safe_parse_json
 
 # ---------- Shared arXiv client + cache (T1.2) ----------
 #
-# One client so the arxiv library's internal rate limiter actually
-# throttles across calls (fresh clients reset it). One module-level
-# cache so bootstrap / term-grounding / query-validation never re-fire
-# an identical request within a process lifetime.
+# All arXiv requests go through the shared, 3 s-paced client in
+# arxiv_client.py. One module-level cache so bootstrap / term-grounding /
+# query-validation never re-fire an identical request within a process
+# lifetime.
 
-_ARXIV_CLIENT = arxiv.Client(delay_seconds=1.0, num_retries=2)
 ARXIV_CACHE = {}
 
 
@@ -61,8 +60,7 @@ def arxiv_search_cached(query, max_results=5):
     if key in ARXIV_CACHE:
         return ARXIV_CACHE[key]
     try:
-        results = list(_ARXIV_CLIENT.results(
-            arxiv.Search(query=query, max_results=max_results)))
+        results = arxiv_results(query, max_results=max_results)
         out = (results, True)
     except Exception as e:
         print(f"    arxiv error ({query[:40]}): {e}")
