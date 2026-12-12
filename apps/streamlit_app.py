@@ -112,7 +112,7 @@ with col_in:
     ps_file = st.file_uploader("Or upload a PDF", type=["pdf"])
 
     run = st.button("synthesize →", use_container_width=True)
-    st.caption("Runs the full local pipeline — typically 2-4 minutes.")
+    st.caption("Runs the full local pipeline — about 15-20 minutes on CPU with free-tier APIs.")
 
 with col_out:
     output_area = st.container()

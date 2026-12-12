@@ -13,7 +13,7 @@ Built under **IITG.AI**.
 | **Interface** | Local Streamlit app (`apps/streamlit_app.py`) |
 | **LLMs** | Groq: `openai/gpt-oss-20b` (`fast`), `openai/gpt-oss-120b` (`big`) |
 | **Local models** | `BAAI/bge-base-en-v1.5` embedder, `BAAI/bge-reranker-base` cross-encoder (CPU) |
-| **Store** | ChromaDB + BM25 over ~970 papers / ~11.3k chunks, grows with every run |
+| **Store** | ChromaDB + BM25 over ~1,000 papers / ~11.7k chunks, grows with every run |
 
 ---
 
@@ -139,6 +139,30 @@ Not sufficient → reformulate (fast LLM writes a new query) → retrieve again,
 | **Full pipeline** | **0.91** | **0.85** | **0.88** |
 
 > These figures come from an earlier evaluation run. The query set and evaluation script are not yet in this repository, and the numbers have not been re-measured since the reranker and LLM changes. A reproducible MRR / Hit@5 evaluation is planned to replace this table.
+
+---
+
+## Measured run
+
+One end-to-end run through the Streamlit app on 12 Dec 2026: CPU only (no GPU), Groq free tier, Semantic Scholar key set. Input was a 567-character problem statement for a CPU-only question-answering assistant over financial filings, with weighted evaluation criteria.
+
+| Stage | Result | Time (approx.) |
+|---|---|---|
+| Model load + 1 · PS structuring | 1,723-char structured PS; 3 evaluation weights (40 / 30 / 30) extracted | ~2.5 min combined with stage 2 |
+| 2 · Orchestrator | 68 raw → 31 deduplicated → 36 after coverage → 22 capped → 5 hypotheses (3 `method`, 2 `feasibility`). 17 of 22 arXiv checks failed with HTTP 429, so offline scoring was used | |
+| 3 · Librarian | 30 papers kept | ~5.5 min |
+| 4 · MCP fallback | Ran for 1 hypothesis with no papers | < 1 min |
+| 5 · Ingestion | 29 new papers: 11 full-text PDFs, 18 abstract-only; +362 chunks (11,327 → 11,689) | ~3.5 min |
+| 6 · Synthesis + verification | 5 sections, 25 distinct sources cited, 2 / 5 sections fully verified, 7 claims flagged for review | ~6 min |
+| **Total** | | **~18 min** |
+
+| External service | Behaviour during the run |
+|---|---|
+| arXiv | Almost every request in stages 2–3 returned HTTP 429 (33 logged); paper results came mainly from Semantic Scholar |
+| Semantic Scholar | Frequent HTTP 429s, recovered by the 3 / 6 / 12 s retries; 1 search failed after all retries and was not cached |
+| Groq | No errors; structuring, hypothesis polish and claim verification all returned parseable JSON |
+
+Flagged claims were recommendations whose specific detail (a benchmark result, a threshold, a quantization factor) was not in the cited passage, while the general point was supported.
 
 ---
 
