@@ -1,40 +1,41 @@
+# Versions pinned to the environment the pipeline is tested with (Python 3.11).
+# CPU-only PyTorch wheels:
 --extra-index-url https://download.pytorch.org/whl/cpu
 
-# --- gradio ---
-gradio>=4.44.0
+# --- app ---
+streamlit==1.59.2
+python-dotenv==1.2.2
 
-# --- langchain / langgraph / MCP ---
-langchain-groq
-langgraph
-langchain-mcp-adapters
-fastmcp
-mcp
+# --- LLMs / agent graph / MCP ---
+langchain-groq==1.1.3
+langgraph==1.2.9
+langchain-mcp-adapters==0.3.0
+fastmcp==3.4.4
+mcp==1.28.1
 
-# --- ML / embeddings ---
-
-transformers
+# --- embeddings / reranking ---
+torch==2.5.1
+sentence-transformers==5.6.0
+transformers==5.13.1
 
 # --- vector store / retrieval ---
-chromadb
-rank-bm25
+chromadb==1.5.9
+rank-bm25==0.2.2
+numpy==2.4.6
 
 # --- paper search ---
-arxiv
-requests
-numpy
-networkx
+arxiv==4.0.0
+requests==2.33.1
 
-# --- NLP ---
-yake
-spacy
-# en_core_web_sm: add to Space's README.md setup command or
-# run once via: python -m spacy download en_core_web_sm
+# --- keyphrase extraction ---
+yake==0.7.3
 
-# --- PDF parsing ---
-PyMuPDF
-pytesseract
-Pillow
+# --- PDF parsing (Tesseract OCR also needs the tesseract binary installed) ---
+PyMuPDF==1.28.0
+pytesseract==0.3.13
+Pillow==12.3.0
 
 # --- utilities ---
-json-repair
-https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+json-repair==0.61.3
+
+# Optional, offline corpus building only (store.parse_with_marker): marker-pdf
