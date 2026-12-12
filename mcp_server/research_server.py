@@ -14,16 +14,17 @@ import requests
 mcp = FastMCP("research-tools")
 
 # --- Semantic Scholar config ---
-# Kept fully standalone (not importing from backend/core) since this server
+# Kept fully standalone (not importing from synth/) since this server
 # is meant to run as its own process — possibly spawned separately from the
-# main API, possibly in a different environment entirely. Mirrors the same
-# auth/caching/rate-limit behavior as backend/core/librarian.py's s2_get so
+# main app, possibly in a different environment entirely. Mirrors the same
+# auth/caching/rate-limit behavior as synth/librarian.py's s2_get so
 # this fallback path doesn't hit stricter unauthenticated rate limits or
 # re-fetch things the main pipeline already cached.
 S2_BASE = "https://api.semanticscholar.org/graph/v1"
 S2_API_KEY = os.environ.get("S2_API_KEY")
 S2_FIELDS = "title,abstract,year,externalIds,url,referenceCount,citationCount"
-S2_CACHE = Path(os.environ.get("DATA_DIR", "/app/store")) / "cache" / "s2"
+DEFAULT_STORE = Path(__file__).resolve().parent.parent / "data" / "store"
+S2_CACHE = Path(os.environ.get("DATA_DIR", DEFAULT_STORE)) / "cache" / "s2"
 S2_CACHE.mkdir(parents=True, exist_ok=True)
 
 _last_call = 0

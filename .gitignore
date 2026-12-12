@@ -1,16 +1,22 @@
-venv/
-frontend/
+# Python
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+venv/
+.venv/
+
+# Secrets and local settings
 .env
+.claude/
+
+# Runtime data: only the corpus manifest is tracked
+data/store/*
+!data/store/manifest.json
+
+# Editor / OS / backups
 *.bak
 *.bak2
-**/store/cache/
-**/store/chroma/
-**/store/pdfs/
-**/store/graph.pkl
-**/store/checkpoint.txt
-**/store/triple_log.json
-node_modules/
 .DS_Store
+
+# Local frontend experiment (not part of the project)
+frontend/
+node_modules/

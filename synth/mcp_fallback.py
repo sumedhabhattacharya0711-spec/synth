@@ -1,5 +1,5 @@
 """
-mcp_fallback.py — spawns backend/mcp_server/research_server.py over stdio,
+mcp_fallback.py — spawns mcp_server/research_server.py over stdio,
 loads its tools into a LangGraph ReAct agent, and runs it as a fallback
 paper search when librarian_v2's primary search comes up thin/empty for a
 given hypothesis.

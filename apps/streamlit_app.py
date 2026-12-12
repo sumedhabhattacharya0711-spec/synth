@@ -1,8 +1,7 @@
 """
 streamlit_app.py — local Streamlit frontend for the research synthesis pipeline.
 
-Place in backend/ (sibling of core/ and mcp_server/).
-Run from inside backend/:  streamlit run streamlit_app.py
+Run from the repository root:  streamlit run apps/streamlit_app.py
 
 Full local architecture: local SentenceTransformer + CrossEncoder,
 spaCy keyphrase extraction, MCP subprocess fallback — the exact Kaggle
@@ -10,11 +9,16 @@ stack, no serverless APIs, no RAM constraints.
 """
 
 import os
+import sys
 import time
 import tempfile
 from pathlib import Path
 
 import streamlit as st
+
+# Streamlit puts this file's folder (apps/) on sys.path, not the repo root,
+# so add the root to make the synth package importable.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 st.set_page_config(
     page_title="synth — research synthesis engine",
@@ -63,14 +67,14 @@ def _safe_unlink(path, retries=5, delay=0.5):
 
 @st.cache_resource(show_spinner="Loading pipeline (models + corpus — first run only)…")
 def load_pipeline():
-    from core.config import big, fast, safe_parse_json
-    from core.store import manifest, collection
-    from core.retrieval import rebuild_bm25
-    from core.orchestrator import extract_domain_anchor, orchestrate_final
-    from core.librarian import librarian_v2
-    from core.agents import mcp_fallback_node
-    from core.synthesis import ingest_papers_quick, synthesize
-    from core.ps_parser import parse_ps_pdf
+    from synth.config import big, fast, safe_parse_json
+    from synth.store import manifest, collection
+    from synth.retrieval import rebuild_bm25
+    from synth.orchestrator import extract_domain_anchor, orchestrate_final
+    from synth.librarian import librarian_v2
+    from synth.agents import mcp_fallback_node
+    from synth.synthesis import ingest_papers_quick, synthesize
+    from synth.ps_parser import parse_ps_pdf
     return {
         "big": big, "fast": fast, "safe_parse_json": safe_parse_json,
         "manifest": manifest, "collection": collection,

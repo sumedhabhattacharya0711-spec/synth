@@ -15,8 +15,9 @@ import os
 from .config import re, json, hashlib, datetime, Path, chromadb, SentenceTransformer, AutoTokenizer
 
 # ---------- Store ----------
-STORE = Path(os.environ.get("DATA_DIR", "/app/store"))
-STORE.mkdir(exist_ok=True)
+DEFAULT_STORE = Path(__file__).resolve().parent.parent / "data" / "store"
+STORE = Path(os.environ.get("DATA_DIR", DEFAULT_STORE))
+STORE.mkdir(parents=True, exist_ok=True)
 (STORE / "pdfs").mkdir(exist_ok=True)
 (STORE / "markdown").mkdir(exist_ok=True)
 (STORE / "cache" / "s2").mkdir(parents=True, exist_ok=True)
