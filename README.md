@@ -1,7 +1,5 @@
 # synth — Agentic RAG for Research Synthesis
 
-[![CI](https://github.com/sumedhabhattacharya0711-spec/synth/actions/workflows/ci.yml/badge.svg)](https://github.com/sumedhabhattacharya0711-spec/synth/actions/workflows/ci.yml)
-
 Takes a competition **problem statement** (pasted text or PDF) and produces a **multi-section literature review** in Markdown: one section per research hypothesis, each with findings, concrete recommendations, inline citations to retrieved passages, and a claim-by-claim verification result. Papers are discovered on arXiv and Semantic Scholar at run time and added to a persistent local vector store.
 
 Built under **IITG.AI**.
@@ -80,6 +78,8 @@ The orchestrator uses word overlap against arXiv titles for term and hypothesis 
 | Paper rerank | Cross-encoder scores (PS, title + abstract); top 20 kept |
 | Citation chase | References and citations (S2) of the top 5 papers by similarity, through the same critic, top 10 kept |
 
+**arXiv client** (`synth/arxiv_client.py`): every arXiv search in the pipeline (orchestrator and librarian) goes through one shared `arxiv.Client` with `delay_seconds=3.0`, arXiv's requested limit of one request every 3 s. HTTP 429 / 5xx / network errors are retried after 5 s and then 10 s; other errors fail immediately. The MCP server uses the same policy with its own client.
+
 **Semantic Scholar client** (`s2_get`): requests spaced ≥ 1.1 s; HTTP 429 / 5xx / network errors retried after 3, 6, 12 s (or `Retry-After`); only successes and definitive misses (400/404) are cached in `data/store/cache/s2/`, so transient failures are retried on the next run.
 
 ### MCP fallback
@@ -144,7 +144,7 @@ Not sufficient → reformulate (fast LLM writes a new query) → retrieve again,
 
 ## Measured run
 
-One end-to-end run through the Streamlit app on 12 Dec 2026: CPU only (no GPU), Groq free tier, Semantic Scholar key set. Input was a 567-character problem statement for a CPU-only question-answering assistant over financial filings, with weighted evaluation criteria.
+One end-to-end run through the Streamlit app on 12 Dec 2026, made before the shared arXiv client was added: CPU only (no GPU), Groq free tier, Semantic Scholar key set. Input was a 567-character problem statement for a CPU-only question-answering assistant over financial filings, with weighted evaluation criteria.
 
 | Stage | Result | Time (approx.) |
 |---|---|---|
@@ -208,6 +208,7 @@ ruff check .
 | `test_ps_parser.py` | PDF and text structuring paths, fallbacks, error handling |
 | `test_retrieval_and_synthesis.py` | Chunking, grading thresholds, claim extraction, report cleanup |
 | `test_s2_client.py` | Semantic Scholar pacing, retries, `Retry-After`, what is and isn't cached |
+| `test_arxiv_client.py` | Shared arXiv client: 3 s pacing, which errors are retried, orchestrator and librarian both use it, failures not cached |
 | `test_real_models.py` (slow) | Reranker returns raw logits, chunks fit the real tokenizer, embedding sanity |
 
 `tests/fakes.py` replaces the embedder, reranker and tokenizer with word-overlap fakes. CI (GitHub Actions) runs ruff and the fast suite on every push to `main` and on pull requests.
@@ -221,6 +222,7 @@ synth/                  pipeline package
   config.py             Groq clients, S2 settings, JSON repair helper
   ps_parser.py          PS extraction (PyMuPDF, OCR) and LLM structuring
   orchestrator.py       hypothesis generation
+  arxiv_client.py       shared, 3 s-paced arXiv client
   librarian.py          paper search, critic, rerank, citation chase, S2 client
   store.py              ChromaDB, embedder, chunking, manifest
   retrieval.py          BM25, hybrid retrieval, cross-encoder
@@ -235,6 +237,6 @@ tests/                  pytest suite
 
 ## Known limitations
 
-- **arXiv rate limiting.** The librarian creates a new `arxiv.Client` per search, so its calls aren't paced (arXiv asks for one request per 3 s). Under load most arXiv searches return HTTP 429 and results come mainly from Semantic Scholar; the orchestrator then switches to offline scoring.
+- **arXiv pacing vs. validation budget.** With requests 3 s apart, the orchestrator's 120 s validation budget covers about 40 arXiv requests; hypotheses not checked within it are kept and marked unvalidated. Repeat queries are served from an in-process cache.
 - **Model change.** Prompts were developed on Llama 3.1 8B / 3.3 70B, which Groq has retired. They run on gpt-oss-20b / 120b without code changes, but output style has not been re-tuned.
 - **Shared store.** Every run writes new papers into the same store, so results depend on what earlier runs ingested.
