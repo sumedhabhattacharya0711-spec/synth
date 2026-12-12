@@ -18,8 +18,10 @@ S2_API_KEY = os.environ.get("S2_API_KEY")
 S2_FIELDS = "title,abstract,year,externalIds,url,referenceCount,citationCount"
 
 # --- LLM Setup ---
-fast = ChatGroq(model="llama-3.1-8b-instant", temperature=0)
-big  = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+# Groq retired llama-3.1-8b-instant and llama-3.3-70b-versatile; these are the
+# closest free-tier replacements (both are reasoning models, 131K context).
+fast = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
+big  = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 
 # --- Utility ---
 def safe_parse_json(text):
