@@ -27,17 +27,31 @@ DEFAULT_STORE = Path(__file__).resolve().parent.parent / "data" / "store"
 S2_CACHE = Path(os.environ.get("DATA_DIR", DEFAULT_STORE)) / "cache" / "s2"
 S2_CACHE.mkdir(parents=True, exist_ok=True)
 
+S2_MIN_INTERVAL = 1.1          # ~1 request/second per API key
+S2_RETRY_WAITS = (3, 6, 12)    # waits before each retry (Retry-After wins if sent)
+S2_CACHEABLE_MISSES = (400, 404)
+
 _last_call = 0
 
-def _rate_limit(delay=0.2):
+def _rate_limit(delay=S2_MIN_INTERVAL):
     global _last_call
     elapsed = time.time() - _last_call
     if elapsed < delay:
         time.sleep(delay - elapsed)
     _last_call = time.time()
 
+def _retry_wait(r, default):
+    try:
+        return max(float(r.headers.get("Retry-After", default)), 0) if r is not None else default
+    except ValueError:
+        return default
+
 def s2_get(endpoint, params=None):
-    """Cached, authenticated, rate-limited S2 GET."""
+    """Cached, authenticated, rate-limited S2 GET.
+
+    Successes and definitive misses (400/404) are cached; rate limits, server
+    errors and network failures are retried and never cached.
+    """
     cache_key = endpoint.replace("/", "_") + "_" + json.dumps(params or {}, sort_keys=True)
     cache_key = "".join(c for c in cache_key if c.isalnum() or c in "_-")[:150]
     cache_path = S2_CACHE / f"{cache_key}.json"
@@ -46,24 +60,25 @@ def s2_get(endpoint, params=None):
         if raw.strip() == "null":
             return None
         return json.loads(raw)
-    _rate_limit()
-    try:
-        headers = {"x-api-key": S2_API_KEY} if S2_API_KEY else {}
-        r = requests.get(f"{S2_BASE}{endpoint}", params=params,
-                         headers=headers, timeout=15)
-        if r.status_code == 429:
-            time.sleep(3)
+    headers = {"x-api-key": S2_API_KEY} if S2_API_KEY else {}
+    for attempt in range(len(S2_RETRY_WAITS) + 1):
+        _rate_limit()
+        r = None
+        try:
             r = requests.get(f"{S2_BASE}{endpoint}", params=params,
                              headers=headers, timeout=15)
-        if r.status_code != 200:
-            cache_path.write_text("null")
-            return None
-        data = r.json()
-        cache_path.write_text(json.dumps(data))
-        return data
-    except Exception:
-        cache_path.write_text("null")
-        return None
+            if r.status_code == 200:
+                data = r.json()
+                cache_path.write_text(json.dumps(data))
+                return data
+            if r.status_code in S2_CACHEABLE_MISSES:
+                cache_path.write_text("null")
+                return None
+        except Exception:
+            pass
+        if attempt < len(S2_RETRY_WAITS):
+            time.sleep(_retry_wait(r, S2_RETRY_WAITS[attempt]))
+    return None
 
 
 @mcp.tool()

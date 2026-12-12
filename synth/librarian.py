@@ -15,17 +15,36 @@ from .store import STORE, Q_PREFIX, emb_model
 from .retrieval import reranker
 
 S2_BASE = "https://api.semanticscholar.org/graph/v1"
-S2_CACHE = STORE / "cache" / "s2"  # use STORE from Cell 2, not WORK_STORE
+S2_CACHE = STORE / "cache" / "s2"
 S2_CACHE.mkdir(parents=True, exist_ok=True)
+
+# Semantic Scholar allows about 1 request/second per API key, and throttles
+# unpredictably beyond that, so calls are spaced and retried with backoff.
+S2_MIN_INTERVAL = 1.1          # seconds between requests
+S2_RETRY_WAITS = (3, 6, 12)    # waits before each retry (Retry-After wins if sent)
+S2_CACHEABLE_MISSES = (400, 404)  # definitive answers: safe to cache as "no result"
+
 _last_call = 0
-def rate_limit(delay=0.2):
+def rate_limit(delay=S2_MIN_INTERVAL):
     global _last_call
     elapsed = time.time() - _last_call
     if elapsed < delay:
         time.sleep(delay - elapsed)
     _last_call = time.time()
 
+def _retry_wait(r, default):
+    try:
+        return max(float(r.headers.get("Retry-After", default)), 0) if r is not None else default
+    except ValueError:
+        return default
+
 def s2_get(endpoint, params=None):
+    """Cached, authenticated, rate-limited S2 GET.
+
+    Successful responses and definitive misses (400/404) are cached. Rate
+    limits (429), server errors and network failures are retried, and if they
+    still fail they are NOT cached, so a later run asks again.
+    """
     cache_key = endpoint.replace("/", "_") + "_" + json.dumps(params or {}, sort_keys=True)
     cache_key = "".join(c for c in cache_key if c.isalnum() or c in "_-")[:150]
     cache_path = S2_CACHE / f"{cache_key}.json"
@@ -34,26 +53,30 @@ def s2_get(endpoint, params=None):
         if raw.strip() == "null":
             return None
         return json.loads(raw)
-    rate_limit()
-    try:
-        headers = {"x-api-key": S2_API_KEY} if S2_API_KEY else {}
-        r = requests.get(f"{S2_BASE}{endpoint}", params=params,
-                        headers=headers, timeout=15)
-        if r.status_code == 429:
-            print("    S2 rate limited, waiting 3s...")
-            time.sleep(3)
+    headers = {"x-api-key": S2_API_KEY} if S2_API_KEY else {}
+    for attempt in range(len(S2_RETRY_WAITS) + 1):
+        rate_limit()
+        r = None
+        try:
             r = requests.get(f"{S2_BASE}{endpoint}", params=params,
-                            headers=headers, timeout=15)
-        if r.status_code != 200:
-            cache_path.write_text("null")
-            return None
-        data = r.json()
-        cache_path.write_text(json.dumps(data))
-        return data
-    except Exception as e:
-        print(f"    S2 error: {e}")
-        cache_path.write_text("null")
-        return None
+                             headers=headers, timeout=15)
+            if r.status_code == 200:
+                data = r.json()
+                cache_path.write_text(json.dumps(data))
+                return data
+            if r.status_code in S2_CACHEABLE_MISSES:
+                cache_path.write_text("null")
+                return None
+            problem = f"HTTP {r.status_code}"
+        except Exception as e:
+            problem = str(e)
+        if attempt == len(S2_RETRY_WAITS):
+            break
+        wait = _retry_wait(r, S2_RETRY_WAITS[attempt])
+        print(f"    S2 {problem}, retrying in {wait:.0f}s...")
+        time.sleep(wait)
+    print(f"    S2 gave up on {endpoint} ({problem}); not cached, will retry next run")
+    return None
 
 def s2_search(query, limit=5):
     data = s2_get("/paper/search", {"query": query, "limit": limit, "fields": S2_FIELDS})
